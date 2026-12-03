@@ -1,42 +1,190 @@
-<!-- 1. INVOER: Knoppen om een categorie te kiezen (met "All" in het Engels) -->
-<button onclick="filterMenu('all')">All</button>
-<button onclick="filterMenu('coffee')">Coffee Series</button>
-<button onclick="filterMenu('tea')">Tea Base</button>
-<button onclick="filterMenu('snacks')">Snack Corner</button>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KLOOP Coffee & Eatery</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background-color: #faf7f2;
+      color: #1a1a1a;
+      margin: 0;
+      padding: 0;
+    }
+    nav {
+      background-color: #ffffff;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ebe3dc;
+    }
+    .logo-titel { font-size: 26px; font-weight: 900; letter-spacing: 3px; }
+    .logo-sub { font-size: 10px; letter-spacing: 3px; color: #8c7a6b; text-transform: uppercase; }
+    .hero {
+      background-color: #2c221e;
+      color: #ffffff;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .hero h2 { font-size: 32px; margin: 0 0 10px 0; }
+    .hero p { font-size: 15px; color: #e6ddd5; margin: 0; }
+    .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    .knoppen { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 35px; }
+    button {
+      background-color: #ffffff;
+      color: #1a1a1a;
+      border: 1px solid #dcd0c5;
+      padding: 10px 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    button:hover, button.actief { background-color: #1a1a1a; color: #ffffff; border-color: #1a1a1a; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .menu-kaart {
+      background: #ffffff;
+      border: 1px solid #ebe3dc;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .categorie-badge {
+      font-size: 10px;
+      text-transform: uppercase;
+      background-color: #f4efe9;
+      color: #7d6756;
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      align-self: flex-start;
+      font-weight: 700;
+    }
+    .gerecht-naam { font-size: 17px; font-weight: 700; margin: 0 0 15px 0; }
+    .kaart-onderkant { border-top: 1px solid #f4efe9; padding-top: 12px; }
+    .prijs { font-weight: 800; color: #5c4d42; font-size: 15px; }
+  </style>
+</head>
+<body>
 
-<!-- 2. UITVOER: De lijst met menu-items uit de foto -->
-<ul id="menu-lijst">
-  <!-- Coffee Series -->
-  <li data-categorie="coffee">Kloop Signature Latte - Rp 38k[span_1](start_span)[span_1](end_span)</li>
-  <li data-categorie="coffee">Classic Cappuccino - Rp 35k[span_2](start_span)[span_2](end_span)</li>
-  <li data-categorie="coffee">Cafe Mocha - Rp 38k[span_3](start_span)[span_3](end_span)</li>
-  
-  <!-- Tea Base -->
-  <li data-categorie="tea">Fresh Lemon Tea - Rp 25k[span_4](start_span)[span_4](end_span)</li>
-  <li data-categorie="tea">Lychee Tea - Rp 28k[span_5](start_span)[span_5](end_span)</li>
-  <li data-categorie="tea">Peach Tea - Rp 28k[span_6](start_span)[span_6](end_span)</li>
-  
-  <!-- Snack Corner -->
-  <li data-categorie="snacks">Crispy French Fries - Rp 30k[span_7](start_span)[span_7](end_span)</li>
-  <li data-categorie="snacks">Cheese Dumpling - Rp 32k[span_8](start_span)[span_8](end_span)</li>
-  <li data-categorie="snacks">Fried Cirew - Rp 25k[span_9](start_span)[span_9](end_span)</li>
-</ul>
+  <nav>
+    <div>
+      <div class="logo-titel">KL☕OP</div>
+      <div class="logo-sub">Coffee & Eatery</div>
+    </div>
+    <div>Our Menu</div>
+  </nav>
 
-<!-- 3. VERWERKING: De functie die de lijst filtert -->
-<script>
-  function filterMenu(gekozenCategorie) {
-    const items = document.querySelectorAll('#menu-lijst li');
+  <header class="hero">
+    <h2>Crafted Coffee & Comfort Food</h2>
+    <p>Explore our signature drinks, refreshing blends, and freshly prepared dishes.</p>
+  </header>
 
-    items.forEach(function(item) {
-      const itemCategorie = item.getAttribute('data-categorie');
+  <main class="container">
+    <!-- 1. INVOER -->
+    <div class="knoppen">
+      <button class="actief" onclick="filterMenu('all', this)">All</button>
+      <button onclick="filterMenu('coffee', this)">Coffee Series</button>
+      <button onclick="filterMenu('non-coffee', this)">Non-Coffee</button>
+      <button onclick="filterMenu('creamy', this)">Creamy Blend</button>
+      <button onclick="filterMenu('fresh', this)">Fresh Delight</button>
+      <button onclick="filterMenu('tea', this)">Tea Base</button>
+      <button onclick="filterMenu('snacks', this)">Snack Corner</button>
+      <button onclick="filterMenu('main', this)">Main Course</button>
+    </div>
 
-      if (gekozenCategorie === 'all' || itemCategorie === gekozenCategorie) {
-        item.style.display = 'list-item';
-      } else {
-        item.style.display = 'none';
+    <!-- 2. UITVOER -->
+    <ul id="menu-lijst" class="menu-grid">
+      <!-- Coffee Series -->
+      <li class="menu-kaart" data-categorie="coffee"><div><span class="categorie-badge">Coffee Series</span><h3 class="gerecht-naam">Americano</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 28k</span></div></li>
+      <li class="menu-kaart" data-categorie="coffee"><div><span class="categorie-badge">Coffee Series</span><h3 class="gerecht-naam">Latte</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 35k</span></div></li>
+      <li class="menu-kaart" data-categorie="coffee"><div><span class="categorie-badge">Coffee Series</span><h3 class="gerecht-naam">Magic Latte</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 38k</span></div></li>
+      <li class="menu-kaart" data-categorie="coffee"><div><span class="categorie-badge">Coffee Series</span><h3 class="gerecht-naam">Classic Cafe</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 32k</span></div></li>
+      <li class="menu-kaart" data-categorie="coffee"><div><span class="categorie-badge">Coffee Series</span><h3 class="gerecht-naam">Cafe Mocha</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 38k</span></div></li>
+      <li class="menu-kaart" data-categorie="coffee"><div><span class="categorie-badge">Coffee Series</span><h3 class="gerecht-naam">Caramel Latte</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 38k</span></div></li>
+      <li class="menu-kaart" data-categorie="coffee"><div><span class="categorie-badge">Coffee Series</span><h3 class="gerecht-naam">Hazelnut Latte</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 38k</span></div></li>
+      <li class="menu-kaart" data-categorie="coffee"><div><span class="categorie-badge">Coffee Series</span><h3 class="gerecht-naam">Kloop Signature</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 40k</span></div></li>
+
+      <!-- Non-Coffee -->
+      <li class="menu-kaart" data-categorie="non-coffee"><div><span class="categorie-badge">Non-Coffee</span><h3 class="gerecht-naam">Matcha Latte</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 36k</span></div></li>
+      <li class="menu-kaart" data-categorie="non-coffee"><div><span class="categorie-badge">Non-Coffee</span><h3 class="gerecht-naam">Chocolate Artisan</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 36k</span></div></li>
+      <li class="menu-kaart" data-categorie="non-coffee"><div><span class="categorie-badge">Non-Coffee</span><h3 class="gerecht-naam">Red Velvet Latte</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 36k</span></div></li>
+      <li class="menu-kaart" data-categorie="non-coffee"><div><span class="categorie-badge">Non-Coffee</span><h3 class="gerecht-naam">Taro Latte</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 35k</span></div></li>
+
+      <!-- Creamy Blend -->
+      <li class="menu-kaart" data-categorie="creamy"><div><span class="categorie-badge">Creamy Blend</span><h3 class="gerecht-naam">Oreo Cream Frappe</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 42k</span></div></li>
+      <li class="menu-kaart" data-categorie="creamy"><div><span class="categorie-badge">Creamy Blend</span><h3 class="gerecht-naam">Caramel Cream Frappe</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 42k</span></div></li>
+      <li class="menu-kaart" data-categorie="creamy"><div><span class="categorie-badge">Creamy Blend</span><h3 class="gerecht-naam">Matcha Frappe</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 42k</span></div></li>
+      <li class="menu-kaart" data-categorie="creamy"><div><span class="categorie-badge">Creamy Blend</span><h3 class="gerecht-naam">Dark Choco Frappe</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 42k</span></div></li>
+      <li class="menu-kaart" data-categorie="creamy"><div><span class="categorie-badge">Creamy Blend</span><h3 class="gerecht-naam">Coffee Frappe</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 40k</span></div></li>
+
+      <!-- Fresh Delight -->
+      <li class="menu-kaart" data-categorie="fresh"><div><span class="categorie-badge">Fresh Delight</span><h3 class="gerecht-naam">Peachy Splash</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 32k</span></div></li>
+      <li class="menu-kaart" data-categorie="fresh"><div><span class="categorie-badge">Fresh Delight</span><h3 class="gerecht-naam">Blue Ocean</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 32k</span></div></li>
+      <li class="menu-kaart" data-categorie="fresh"><div><span class="categorie-badge">Fresh Delight</span><h3 class="gerecht-naam">Lychee Splash</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 32k</span></div></li>
+      <li class="menu-kaart" data-categorie="fresh"><div><span class="categorie-badge">Fresh Delight</span><h3 class="gerecht-naam">Smoothie Strawberry</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 38k</span></div></li>
+      <li class="menu-kaart" data-categorie="fresh"><div><span class="categorie-badge">Fresh Delight</span><h3 class="gerecht-naam">Smoothie Blueberry</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 38k</span></div></li>
+
+      <!-- Tea Base -->
+      <li class="menu-kaart" data-categorie="tea"><div><span class="categorie-badge">Tea Base</span><h3 class="gerecht-naam">Lemon Tea</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 25k</span></div></li>
+      <li class="menu-kaart" data-categorie="tea"><div><span class="categorie-badge">Tea Base</span><h3 class="gerecht-naam">Lychee Tea</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 28k</span></div></li>
+      <li class="menu-kaart" data-categorie="tea"><div><span class="categorie-badge">Tea Base</span><h3 class="gerecht-naam">Peach Tea</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 28k</span></div></li>
+
+      <!-- Snack Corner -->
+      <li class="menu-kaart" data-categorie="snacks"><div><span class="categorie-badge">Snack Corner</span><h3 class="gerecht-naam">Mix Platter</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 55k</span></div></li>
+      <li class="menu-kaart" data-categorie="snacks"><div><span class="categorie-badge">Snack Corner</span><h3 class="gerecht-naam">Pisang Goreng</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 28k</span></div></li>
+      <li class="menu-kaart" data-categorie="snacks"><div><span class="categorie-badge">Snack Corner</span><h3 class="gerecht-naam">Pisang Goreng Choco Cheese</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 32k</span></div></li>
+      <li class="menu-kaart" data-categorie="snacks"><div><span class="categorie-badge">Snack Corner</span><h3 class="gerecht-naam">French Fries</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 30k</span></div></li>
+      <li class="menu-kaart" data-categorie="snacks"><div><span class="categorie-badge">Snack Corner</span><h3 class="gerecht-naam">Singkong Goreng</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 28k</span></div></li>
+      <li class="menu-kaart" data-categorie="snacks"><div><span class="categorie-badge">Snack Corner</span><h3 class="gerecht-naam">Dimsum Mix</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 35k</span></div></li>
+
+      <!-- Main Course -->
+      <li class="menu-kaart" data-categorie="main"><div><span class="categorie-badge">Main Course</span><h3 class="gerecht-naam">Sei Sapi</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 58k</span></div></li>
+      <li class="menu-kaart" data-categorie="main"><div><span class="categorie-badge">Main Course</span><h3 class="gerecht-naam">Nasi Goreng</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 42k</span></div></li>
+      <li class="menu-kaart" data-categorie="main"><div><span class="categorie-badge">Main Course</span><h3 class="gerecht-naam">Nasi Goreng Spesial</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 48k</span></div></li>
+      <li class="menu-kaart" data-categorie="main"><div><span class="categorie-badge">Main Course</span><h3 class="gerecht-naam">Mie Goreng Spesial</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 45k</span></div></li>
+      <li class="menu-kaart" data-categorie="main"><div><span class="categorie-badge">Main Course</span><h3 class="gerecht-naam">Spaghetti Bolognese</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 48k</span></div></li>
+      <li class="menu-kaart" data-categorie="main"><div><span class="categorie-badge">Main Course</span><h3 class="gerecht-naam">Mac & Cheese</h3></div><div class="kaart-onderkant"><span class="prijs">Rp 45k</span></div></li>
+    </ul>
+  </main>
+
+  <!-- 3. VERWERKING -->
+  <script>
+    function filterMenu(gekozenCategorie, knop) {
+      const alleKnoppen = document.querySelectorAll('.knoppen button');
+      for (let i = 0; i < alleKnoppen.length; i++) {
+        alleKnoppen[i].classList.remove('actief');
       }
-    });
-  }
-</script>
+      if (knop) {
+        knop.classList.add('actief');
+      }
+
+      const items = document.querySelectorAll('#menu-lijst li');
+      for (let i = 0; i < items.length; i++) {
+        const itemCategorie = items[i].getAttribute('data-categorie');
+        if (gekozenCategorie === 'all' || itemCategorie === gekozenCategorie) {
+          items[i].style.display = 'flex';
+        } else {
+          items[i].style.display = 'none';
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
+
 
 
