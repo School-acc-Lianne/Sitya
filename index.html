@@ -1,15 +1,25 @@
-<!-- 1. INVOER: Knoppen om een categorie te kiezen -->
-<button onclick="filterMenu('alles')">Alles</button>
-<button onclick="filterMenu('coffee')">Coffee</button>
-<button onclick="filterMenu('tea')">Tea</button>
-<button onclick="filterMenu('snacks')">Snacks</button>
+<!-- 1. INVOER: Knoppen om een categorie te kiezen (met "All" in het Engels) -->
+<button onclick="filterMenu('all')">All</button>
+<button onclick="filterMenu('coffee')">Coffee Series</button>
+<button onclick="filterMenu('tea')">Tea Base</button>
+<button onclick="filterMenu('snacks')">Snack Corner</button>
 
-<!-- 2. UITVOER: De lijst met menu-items -->
+<!-- 2. UITVOER: De lijst met menu-items uit de foto -->
 <ul id="menu-lijst">
-  <li data-categorie="coffee">Kloop Signature Latte - €3,50</li>
-  <li data-categorie="coffee">Classic Cappuccino - €3,25</li>
-  <li data-categorie="tea">Fresh Lemon Tea - €2,75</li>
-  <li data-categorie="snacks">Crispy French Fries - €4,00</li>
+  <!-- Coffee Series -->
+  <li data-categorie="coffee">Kloop Signature Latte - Rp 38k[span_1](start_span)[span_1](end_span)</li>
+  <li data-categorie="coffee">Classic Cappuccino - Rp 35k[span_2](start_span)[span_2](end_span)</li>
+  <li data-categorie="coffee">Cafe Mocha - Rp 38k[span_3](start_span)[span_3](end_span)</li>
+  
+  <!-- Tea Base -->
+  <li data-categorie="tea">Fresh Lemon Tea - Rp 25k[span_4](start_span)[span_4](end_span)</li>
+  <li data-categorie="tea">Lychee Tea - Rp 28k[span_5](start_span)[span_5](end_span)</li>
+  <li data-categorie="tea">Peach Tea - Rp 28k[span_6](start_span)[span_6](end_span)</li>
+  
+  <!-- Snack Corner -->
+  <li data-categorie="snacks">Crispy French Fries - Rp 30k[span_7](start_span)[span_7](end_span)</li>
+  <li data-categorie="snacks">Cheese Dumpling - Rp 32k[span_8](start_span)[span_8](end_span)</li>
+  <li data-categorie="snacks">Fried Cirew - Rp 25k[span_9](start_span)[span_9](end_span)</li>
 </ul>
 
 <!-- 3. VERWERKING: De functie die de lijst filtert -->
@@ -20,7 +30,7 @@
     items.forEach(function(item) {
       const itemCategorie = item.getAttribute('data-categorie');
 
-      if (gekozenCategorie === 'alles' || itemCategorie === gekozenCategorie) {
+      if (gekozenCategorie === 'all' || itemCategorie === gekozenCategorie) {
         item.style.display = 'list-item';
       } else {
         item.style.display = 'none';
@@ -28,4 +38,5 @@
     });
   }
 </script>
+
 
