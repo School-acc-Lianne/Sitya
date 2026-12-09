@@ -26,6 +26,8 @@ In het specifiek willen we nu een site maken voor cafe KLOOP Coffee & Eatery, wa
 - K afronden, door Lianne, kan pas nadat de filteroptie is toegevoegd
 - Github checken en puntjes op de I zetten (README deadlines ook afmaken)
 - Login optie toevoegen
+- L- eindcheck, voor 9-12 16.00 + inleveren
+- MNOP- issues afmaken voor MO
 
 ## Teamleden
 - Lianne Nederstigt, manager & kwaliteit, school-acc-lianne
