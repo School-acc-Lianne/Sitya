@@ -70,6 +70,20 @@
     .kaart-contact svg { width: 24px; height: 24px; }
     .kaart-contact strong { display: block; font-size: 15px; }
     .kaart-contact small { display: block; font-size: 13px; color: var(--grijs); margin-top: 2px; }
+    .legenda { display: block; position: relative; max-width: 360px; margin: 12px auto 0; text-align: left; }
+    .filter-knop { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 11px 18px; font-size: 14px; border-color: var(--lijn); }
+    .filter-knop.aan { border-color: var(--rood); color: var(--rood); }
+    .filter-knop:hover { background: var(--wit); border-color: var(--rood); color: var(--rood); }
+    .filter-knop .pijl { display: inline-block; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-top: -3px; }
+    .filter-knop[aria-expanded="true"] .pijl { transform: rotate(-135deg); margin-top: 3px; }
+    .filter-paneel { border: 1px solid var(--lijn); border-radius: 14px; padding: 12px 16px; margin-top: 8px; background: var(--wit); }
+    .filter-titel { margin: 0 0 4px; font-size: 12.5px; font-weight: 600; color: var(--grijs); }
+    .optie { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px; cursor: pointer; }
+    .optie input { width: 18px; height: 18px; accent-color: var(--rood); flex-shrink: 0; }
+    .optie .allergeen { width: 22px; height: 22px; }
+    .optie .vega-icoon { height: 22px; margin: 0; vertical-align: 0; }
+    .filter-paneel hr { border: 0; border-top: 1px solid var(--lijn); margin: 6px 0; }
+    .filter-reset { margin-top: 8px; padding: 6px 14px; font-size: 12.5px; }
     .vega-icoon { height: 1.15em; width: auto; vertical-align: -0.2em; margin-left: 4px; }
     .hero { scroll-margin-top: 0; }
   </style>
@@ -130,9 +144,9 @@
 
     <!-- 2. UITVOER: Menu-kaartjes -->
     <input id="cari" type="search" data-i-ph="zoek" placeholder="Cari menu..." aria-label="Cari menu" oninput="toonItems()" style="display:block; width:100%; max-width:360px; margin:20px auto 0; padding:11px 18px; border:1.5px solid var(--lijn); border-radius:25px; font:inherit; font-size:16px;">
-    <p id="vega-uitleg" style="text-align:center; font-size:12.5px; color:var(--grijs);"></p>
     <div id="allergeen-legenda" class="legenda"></div>
     <p data-i="allergeen_noot" style="text-align:center; font-size:12px; color:var(--grijs); margin:6px 0 0;"></p>
+    <p id="filter-noot" data-i="filter_noot" hidden style="text-align:center; font-size:12px; color:#b13432; margin:6px 0 0;"></p>
     <p id="munt-noot" data-i="munt_noot" hidden style="text-align:center; font-size:12.5px; color:var(--grijs); margin:4px 0 0;"></p>
     <p id="menu-status" hidden style="text-align:center; margin-top:32px;"></p>
     <p id="kosong" data-i="kosong" hidden style="text-align:center; margin-top:32px;">Menu tidak ditemukan.</p>
@@ -279,6 +293,8 @@
         kon_h: 'Kontak', kon_soon: 'Segera hadir.', kon_wa: 'Pesan makanan atau bertanya', kon_tel: 'Telepon', kon_volg: 'Ikuti kami', kon_btn: 'Hubungi kami', nav_kontak: 'Kontak',
         allergeen_noot: 'Informasi alergen bersifat indikatif. Tanyakan kepada staf kami jika Anda memiliki alergi.',
         menu_laden: 'Memuat menu...', menu_fout: 'Menu tidak dapat dimuat. Coba lagi nanti.',
+        vrij_van: 'Bebas dari:', alleen_vega: 'Vegetarian', reset: 'Reset', filter_knop: 'Filter alergen',
+        filter_noot: 'Filter memakai informasi indikatif; gerecht tanpa data alergen bisa tetap muncul. Tanyakan kepada staf kami jika Anda memiliki alergi.',
         zoek: 'Cari menu...', kosong: 'Menu tidak ditemukan.',
         munt_noot: 'Harga dalam mata uang lain hanya perkiraan. Pembayaran dalam Rupiah.',
         voet: '&copy; 2026 KLOOP Coffee &amp; Eatery. Hak cipta dilindungi.'
@@ -297,6 +313,8 @@
         kon_h: 'Contact', kon_soon: 'Coming soon.', kon_wa: 'Order food or ask a question', kon_tel: 'Call', kon_volg: 'Follow us', kon_btn: 'Contact us', nav_kontak: 'Contact',
         allergeen_noot: 'Allergen information is indicative. Please ask our staff if you have an allergy.',
         menu_laden: 'Loading menu...', menu_fout: 'The menu could not be loaded. Please try again later.',
+        vrij_van: 'Free from:', alleen_vega: 'Vegetarian', reset: 'Reset', filter_knop: 'Allergen filter',
+        filter_noot: 'The filter uses indicative information; dishes without allergen data may still appear. Please ask our staff if you have an allergy.',
         zoek: 'Search menu...', kosong: 'No menu items found.',
         munt_noot: 'Prices in other currencies are estimates. Payment is in Rupiah.',
         voet: '&copy; 2026 KLOOP Coffee &amp; Eatery. All rights reserved.'
@@ -323,13 +341,66 @@
         if (!soorten || !soorten.length) return;
         naam.insertAdjacentHTML('beforeend', '<span class="allergenen">' + soorten.map(allergeenIcoon).join('') + '</span>');
       });
-      document.getElementById('allergeen-legenda').innerHTML = Object.keys(ALLERGEEN_NAAM[taal]).map(function(soort) {
-        return '<span>' + allergeenIcoon(soort) + ALLERGEEN_NAAM[taal][soort] + '</span>';
-      }).join('');
+      toonFilter();
     }
 
     // INGEBOUWD MENU: wordt alleen gebruikt als je index.html los in je browser opent
     const MENU_STANDAARD = [{"cat": "coffee", "naam": "Karin", "id": "Kopi, Susu, Aren", "en": "Coffee, Milk, Palm Sugar", "prijs": 25000, "vega": false, "allergenen": ["milk"]}, {"cat": "coffee", "naam": "Cappuccino", "id": "Espresso, Susu, Foam", "en": "Espresso, Milk, Foam", "prijs": 30000, "vega": false, "allergenen": ["milk"]}, {"cat": "coffee", "naam": "Americano", "id": "Espresso dan Air", "en": "Espresso and Water", "prijs": 25000, "vega": false, "allergenen": []}, {"cat": "coffee", "naam": "Espresso", "id": "Dobel Espresso", "en": "Double Espresso", "prijs": 23000, "vega": false, "allergenen": []}, {"cat": "coffee", "naam": "Latte", "id": "Espresso, Susu Segar", "en": "Espresso, Fresh Milk", "prijs": 30000, "vega": false, "allergenen": ["milk"]}, {"cat": "coffee", "naam": "Magic Latte", "id": "Dobel Ristretto, Susu Segar", "en": "Double Ristretto, Fresh Milk", "prijs": 30000, "vega": false, "allergenen": ["milk"]}, {"cat": "coffee", "naam": "Classic Cafe", "id": "Kopi Hitam, Susu Kental Manis", "en": "Black Coffee, Condensed Milk", "prijs": 22000, "vega": false, "allergenen": ["milk"]}, {"cat": "coffee", "naam": "Cafe Mocha", "id": "Espresso, Susu Segar, Cokelat", "en": "Espresso, Fresh Milk, Chocolate", "prijs": 39000, "vega": false, "allergenen": ["milk"]}, {"cat": "coffee", "naam": "Kloopshaken Latte", "id": "Espresso, Susu Segar, Krim Kocok, Vanilla", "en": "Espresso, Fresh Milk, Whipped Cream, Vanilla", "prijs": 41000, "vega": false, "allergenen": ["milk"]}, {"cat": "coffee", "naam": "Flavoured Latte (Vanilla / Caramel / Ron / Pistachio)", "id": "Espresso, Susu Segar, Perisa", "en": "Espresso, Fresh Milk, Flavour", "prijs": 35000, "vega": false, "allergenen": ["milk", "nuts"]}, {"cat": "coffee", "naam": "Pira", "id": "Espresso, Susu Segar, Sirup Pandan", "en": "Espresso, Fresh Milk, Syrup Pandan", "prijs": 25000, "vega": false, "allergenen": ["milk"]}, {"cat": "coffee", "naam": "Raci", "id": "Espresso, Susu Segar, Susu Kental Manis", "en": "Espresso, Fresh Milk, Condensed Milk", "prijs": 25000, "vega": false, "allergenen": ["milk"]}, {"cat": "non-coffee", "naam": "Matcha Latte", "id": "Susu Segar, Matcha", "en": "Fresh Milk, Matcha", "prijs": 39000, "vega": false, "allergenen": ["milk"]}, {"cat": "non-coffee", "naam": "Chocolate Artisan", "id": "Susu Segar, Cokelat", "en": "Fresh Milk, Chocolate", "prijs": 37000, "vega": false, "allergenen": ["milk"]}, {"cat": "non-coffee", "naam": "Red Velvet Latte", "id": "Susu Segar, Red Velvet", "en": "Fresh Milk, Red Velvet", "prijs": 34000, "vega": false, "allergenen": ["milk"]}, {"cat": "non-coffee", "naam": "Steamed Milk", "id": "Susu Segar", "en": "Fresh Milk", "prijs": 20000, "vega": false, "allergenen": ["milk"]}, {"cat": "mocktail", "naam": "Black Corylus", "id": "Cold Brew, Pistachio, Rumbullion, Cream", "en": "Cold Brew, Pistachio, Rumbullion, Cream", "prijs": 29000, "vega": false, "allergenen": ["milk", "nuts"]}, {"cat": "mocktail", "naam": "Celestia", "id": "Blue Curacao, Caramel, Cream", "en": "Blue Curacao, Caramel, Cream", "prijs": 27000, "vega": false, "allergenen": ["milk"]}, {"cat": "mocktail", "naam": "La Patma", "id": "Stroberi, Blue Curacao, Kelapa, Soda", "en": "Strawberry, Blue Curacao, Coconut, Sparkling", "prijs": 27000, "vega": false, "allergenen": []}, {"cat": "mocktail", "naam": "Lemon Squash", "id": "Lemon, Soda", "en": "Lemon, Sparkling", "prijs": 27000, "vega": false, "allergenen": []}, {"cat": "mocktail", "naam": "Peach Aerocano", "id": "Cold Brew, Persik", "en": "Cold Brew, Peach", "prijs": 27000, "vega": false, "allergenen": []}, {"cat": "mocktail", "naam": "Galaxy Soda", "id": "Blue Curacao, Vanilla, Leci, Soda", "en": "Blue Curacao, Vanilla, Lychee, Sparkling", "prijs": 27000, "vega": false, "allergenen": []}, {"cat": "mocktail", "naam": "Nyiur Koffie", "id": "Cold Brew, Lemon, Kelapa, Persik", "en": "Cold Brew, Lemon, Coconut, Peach", "prijs": 29000, "vega": false, "allergenen": []}, {"cat": "mocktail", "naam": "Cocomint", "id": "Kelapa, Mint, Cloud", "en": "Coconut, Mint, Cloud", "prijs": 29000, "vega": false, "allergenen": ["milk"]}, {"cat": "mocktail", "naam": "Citrus Cloud", "id": "Kelapa, Jeruk, Cloud", "en": "Coconut, Orange, Cloud", "prijs": 29000, "vega": false, "allergenen": ["milk"]}, {"cat": "mocktail", "naam": "Blue Matcha", "id": "Blue Curacao, Vanilla, Matcha Cream", "en": "Blue Curacao, Vanilla, Matcha Cream", "prijs": 30000, "vega": false, "allergenen": ["milk"]}, {"cat": "creamy", "naam": "Kloop Blendlicious Frappe", "id": "Espresso, Susu Segar, Oreo, Cokelat, Krim Kocok", "en": "Espresso, Fresh Milk, Oreo, Chocolate, Whipped Cream", "prijs": 40000, "vega": false, "allergenen": ["milk", "gluten"]}, {"cat": "creamy", "naam": "Matcha Frappe", "id": "Susu Segar, Matcha, Krim Kocok", "en": "Fresh Milk, Matcha, Whipped Cream", "prijs": 39000, "vega": false, "allergenen": ["milk"]}, {"cat": "creamy", "naam": "Vanilla Cream Frappe", "id": "Susu Segar, Vanilla, Krim Kocok", "en": "Fresh Milk, Vanilla, Whipped Cream", "prijs": 38000, "vega": false, "allergenen": ["milk"]}, {"cat": "creamy", "naam": "Pistachio Cream Frappe", "id": "Susu Segar, Pistachio, Krim Kocok", "en": "Fresh Milk, Pistachio, Whipped Cream", "prijs": 38000, "vega": false, "allergenen": ["milk", "nuts"]}, {"cat": "creamy", "naam": "Caramel Cream Frappe", "id": "Susu Segar, Caramel, Krim Kocok", "en": "Fresh Milk, Caramel, Whipped Cream", "prijs": 38000, "vega": false, "allergenen": ["milk"]}, {"cat": "creamy", "naam": "Rum Regal Cream Frappe", "id": "Susu Segar, Rumbullion, Caramel, Regal, Krim Kocok", "en": "Fresh Milk, Rumbullion, Caramel, Regal, Whipped Cream", "prijs": 40000, "vega": false, "allergenen": ["milk"]}, {"cat": "creamy", "naam": "Espresso Frappe", "id": "Espresso, Susu Segar, Krim Kocok", "en": "Espresso, Fresh Milk, Whipped Cream", "prijs": 32000, "vega": false, "allergenen": ["milk"]}, {"cat": "creamy", "naam": "Mocha Frappe", "id": "Espresso, Susu Segar, Cokelat, Krim Kocok", "en": "Espresso, Fresh Milk, Chocolate, Whipped Cream", "prijs": 36000, "vega": false, "allergenen": ["milk"]}, {"cat": "creamy", "naam": "Dark Choco Frappe", "id": "Espresso, Susu Segar, Cokelat, Krim Kocok", "en": "Espresso, Fresh Milk, Chocolate, Whipped Cream", "prijs": 40000, "vega": false, "allergenen": ["milk"]}, {"cat": "creamy", "naam": "Coffee Frappe (Vanilla / Caramel / Hazelnut)", "id": "Espresso, Susu Segar, Perisa, Krim Kocok", "en": "Espresso, Fresh Milk, Flavour, Whipped Cream", "prijs": 40000, "vega": false, "allergenen": ["milk", "nuts"]}, {"cat": "fresh", "naam": "Peachy Splash", "id": "Soda, Persik", "en": "Sparkling, Peach", "prijs": 28000, "vega": false, "allergenen": []}, {"cat": "fresh", "naam": "Blue Splash", "id": "Soda, Blue Curacao", "en": "Sparkling, Blue Curacao", "prijs": 28000, "vega": false, "allergenen": []}, {"cat": "fresh", "naam": "Lychee Splash", "id": "Soda, Leci", "en": "Sparkling, Lychee", "prijs": 28000, "vega": false, "allergenen": []}, {"cat": "fresh", "naam": "Red Refresher", "id": "Stroberi, Yakult, Soda", "en": "Strawberry, Yakult, Sparkling", "prijs": 28000, "vega": false, "allergenen": ["milk"]}, {"cat": "fresh", "naam": "Blue Refresher", "id": "Blue Curacao, Yakult, Soda", "en": "Blue Curacao, Yakult, Sparkling", "prijs": 28000, "vega": false, "allergenen": ["milk"]}, {"cat": "fresh", "naam": "Green Refresher", "id": "Leci, Yakult, Soda", "en": "Lychee, Yakult, Sparkling", "prijs": 28000, "vega": false, "allergenen": ["milk"]}, {"cat": "fresh", "naam": "Smoothies Mixberry", "id": "Aneka Beri, Susu Segar", "en": "Mix Berry, Fresh Milk", "prijs": 35000, "vega": false, "allergenen": ["milk"]}, {"cat": "fresh", "naam": "Smoothies Strawberry", "id": "Stroberi, Susu Segar", "en": "Strawberry, Fresh Milk", "prijs": 35000, "vega": false, "allergenen": ["milk"]}, {"cat": "fresh", "naam": "Smoothies Blueberry", "id": "Blueberry, Susu Segar", "en": "Blueberry, Fresh Milk", "prijs": 35000, "vega": false, "allergenen": ["milk"]}, {"cat": "tea", "naam": "Black Tea", "id": "Teh", "en": "Tea Base", "prijs": 15000, "vega": false, "allergenen": []}, {"cat": "tea", "naam": "Tea Bag", "id": "English Breakfast / Earl Grey / Chamomile / Greentea / Peppermint", "en": "English Breakfast / Earl Grey / Chamomile / Greentea / Peppermint", "prijs": 18000, "vega": false, "allergenen": []}, {"cat": "tea", "naam": "Wedang", "id": "Uwuh / Telang Sari / Sari Serumi", "en": "Uwuh / Telang Sari / Sari Serumi", "prijs": 18000, "vega": false, "allergenen": []}, {"cat": "tea", "naam": "Peach Tea", "id": "Teh, Persik", "en": "Tea Base, Peach", "prijs": 25000, "vega": false, "allergenen": []}, {"cat": "tea", "naam": "Lemon Tea", "id": "Teh, Lemon", "en": "Tea Base, Lemon", "prijs": 25000, "vega": false, "allergenen": []}, {"cat": "tea", "naam": "Lychee Tea", "id": "Teh, Leci", "en": "Tea Base, Lychee", "prijs": 25000, "vega": false, "allergenen": []}, {"cat": "cold-brew", "naam": "Kold White Aren", "id": "", "en": "", "prijs": 35000, "vega": false, "allergenen": ["milk"]}, {"cat": "cold-brew", "naam": "Kold White Pistachio", "id": "", "en": "", "prijs": 35000, "vega": false, "allergenen": ["milk", "nuts"]}, {"cat": "cold-brew", "naam": "Kold White Vanilla", "id": "", "en": "", "prijs": 35000, "vega": false, "allergenen": ["milk"]}, {"cat": "cold-brew", "naam": "Kold Noir", "id": "", "en": "", "prijs": 30000, "vega": false, "allergenen": []}, {"cat": "cold-brew", "naam": "Kold Honey Yuzu", "id": "", "en": "", "prijs": 34000, "vega": false, "allergenen": []}, {"cat": "cold-brew", "naam": "Kold White", "id": "", "en": "", "prijs": 32000, "vega": false, "allergenen": ["milk"]}, {"cat": "snacks", "naam": "Pisang Goreng", "id": "", "en": "", "prijs": 20000, "vega": true, "allergenen": ["gluten"]}, {"cat": "snacks", "naam": "Pisang Goreng Choco Cheese", "id": "", "en": "", "prijs": 25000, "vega": true, "allergenen": ["milk", "gluten"]}, {"cat": "snacks", "naam": "French Fries", "id": "", "en": "", "prijs": 25000, "vega": true, "allergenen": []}, {"cat": "snacks", "naam": "Singkong Goreng", "id": "", "en": "", "prijs": 20000, "vega": true, "allergenen": []}, {"cat": "snacks", "naam": "Donat Kampung", "id": "", "en": "", "prijs": 10000, "vega": true, "allergenen": ["milk", "egg", "gluten"]}, {"cat": "snacks", "naam": "Cireng Rujak", "id": "", "en": "", "prijs": 25000, "vega": false, "allergenen": ["gluten"]}, {"cat": "snacks", "naam": "Roti Bakar", "id": "Cokelat / Blueberry", "en": "Choco / Blueberry", "prijs": 24000, "vega": true, "allergenen": ["milk", "egg", "gluten"]}, {"cat": "snacks", "naam": "Dimsum", "id": "5 buah", "en": "5 pcs", "prijs": 30000, "vega": false, "allergenen": ["egg", "gluten", "soy"]}, {"cat": "snacks", "naam": "Kulit Tahu", "id": "", "en": "", "prijs": 30000, "vega": false, "allergenen": ["gluten", "soy"]}, {"cat": "snacks", "naam": "Cheese Orb", "id": "", "en": "", "prijs": 25000, "vega": false, "allergenen": ["milk", "egg", "gluten"]}, {"cat": "snacks", "naam": "Pao", "id": "Pandan, Telur Asin, Coklat", "en": "Pandan, Salted Egg, Coklat", "prijs": 20000, "vega": true, "allergenen": ["milk", "egg", "gluten"]}, {"cat": "main", "naam": "Nasi Goreng", "id": "Nasi, Telur, Sayur", "en": "Rice, Egg, Vegetables", "prijs": 20000, "vega": false, "allergenen": ["egg"]}, {"cat": "main", "naam": "Nasi Goreng Special", "id": "Nasi, Telur, Sayur, Ayam Suwir, Sosis", "en": "Rice, Egg, Vegetables, Shredded Chicken, Sausage", "prijs": 30000, "vega": false, "allergenen": ["egg"]}, {"cat": "main", "naam": "Mie Goreng", "id": "Mie, Telur, Sayur", "en": "Noodles, Egg, Vegetables", "prijs": 20000, "vega": false, "allergenen": ["egg", "gluten"]}, {"cat": "main", "naam": "Mie Goreng Special", "id": "Mie, Telur, Sayur, Ayam Suwir, Sosis", "en": "Noodles, Egg, Vegetables, Shredded Chicken, Sausage", "prijs": 30000, "vega": false, "allergenen": ["egg", "gluten"]}, {"cat": "main", "naam": "Bihun Goreng", "id": "Bihun, Telur, Sayur", "en": "Rice Vermicelli, Egg, Vegetables", "prijs": 20000, "vega": false, "allergenen": ["egg"]}, {"cat": "main", "naam": "Bihun Goreng Special", "id": "Bihun, Telur, Sayur, Ayam Suwir, Sosis", "en": "Rice Vermicelli, Egg, Vegetables, Shredded Chicken, Sausage", "prijs": 30000, "vega": false, "allergenen": ["egg"]}, {"cat": "main", "naam": "Spaghetti Bolognese", "id": "Pasta Spaghetti, Saus Bolognese", "en": "Pasta Spaghetti, Bolognese Sauce", "prijs": 30000, "vega": false, "allergenen": ["gluten"]}, {"cat": "main", "naam": "Mac & Cheese", "id": "Macaroni, Keju, Cream", "en": "Macaroni, Cheese, Cream", "prijs": 25000, "vega": false, "allergenen": ["milk", "gluten"]}, {"cat": "main", "naam": "Soto Lamongan", "id": "Bihun, Kol, Tauge, Ayam, Telur", "en": "Rice Vermicelli, Cabbage, Bean Sprouts, Chicken, Egg", "prijs": 25000, "vega": false, "allergenen": ["egg"]}, {"cat": "main", "naam": "Soto Betawi", "id": "Potongan daging sapi, kuah santan kuning, gurih dan creamy", "en": "Beef pieces in a savory, creamy yellow coconut-milk broth", "prijs": 50000, "vega": false, "allergenen": []}, {"cat": "main", "naam": "Mie Ayam Chili Oil", "id": "Mie, Sayur, Jamur, Chili Oil", "en": "Noodles, Vegetables, Mushrooms, Chili Oil", "prijs": 25000, "vega": false, "allergenen": ["gluten"]}, {"cat": "main", "naam": "Nasi Daun Jeruk", "id": "Ayam berbumbu, mie goreng, telur sambal, sambal khas Kloop, lalapan dan kentang mustopa", "en": "Seasoned chicken, fried noodles, sambal egg, Kloop signature sambal, fresh vegetables and mustofa potatoes", "prijs": 30000, "vega": false, "allergenen": ["egg", "gluten"]}, {"cat": "main", "naam": "Nasi Ayam Goreng", "id": "Nasi ayam berbumbu, nasi, sambal dan lalapan", "en": "Seasoned fried chicken, rice, sambal and fresh vegetables", "prijs": 25000, "vega": false, "allergenen": []}, {"cat": "main", "naam": "Chicken Rice Bowl", "id": "Potongan ayam krispi, nasi putih, telur. 4 pilihan saus: Barbeque / Blackpepper / Taliwang / Nashville", "en": "Crispy chicken pieces, white rice, egg. 4 authentic sauces: Barbeque / Blackpepper / Taliwang / Nashville", "prijs": 37000, "vega": false, "allergenen": ["egg", "gluten"]}, {"cat": "main", "naam": "Sop Iga", "id": "Potongan iga sapi, kaldu bening kaya rempah, wortel, kentang", "en": "Beef rib pieces in a clear, spice-rich broth with carrot and potato", "prijs": 65000, "vega": false, "allergenen": []}, {"cat": "main", "naam": "Sate Taichan", "id": "", "en": "", "prijs": 37000, "vega": false, "allergenen": []}];
+
+    let paneelOpen = false;
+
+    function aantalFilters() { return vermijd.length + (alleenVega ? 1 : 0); }
+
+    // invoer: de keuzes van de bezoeker, uitvoer: een knop met een uitklaplijst met aankruisvakjes
+    function toonFilter() {
+      const rijen = Object.keys(ALLERGEEN_NAAM[taal]).map(function(soort) {
+        return '<label class="optie"><input type="checkbox"' + (vermijd.indexOf(soort) !== -1 ? ' checked' : '') +
+          ' onchange="wisselAllergeen(\'' + soort + '\')">' + allergeenIcoon(soort) + '<span>' + ALLERGEEN_NAAM[taal][soort] + '</span></label>';
+      }).join('');
+      const vega = '<label class="optie"><input type="checkbox"' + (alleenVega ? ' checked' : '') + ' onchange="wisselVega()">' +
+        VEGA_ICOON + '<span>' + t('alleen_vega') + '</span></label>';
+      document.getElementById('allergeen-legenda').innerHTML =
+        '<button type="button" class="filter-knop" aria-expanded="' + paneelOpen + '" onclick="wisselPaneel()">' +
+          '<span>' + t('filter_knop') + ' <span id="filter-teller"></span></span><span class="pijl"></span></button>' +
+        '<div class="filter-paneel" id="filter-paneel"' + (paneelOpen ? '' : ' hidden') + '>' +
+          '<p class="filter-titel">' + t('vrij_van') + '</p>' + rijen + '<hr>' + vega +
+          '<button type="button" class="filter-reset" id="filter-reset" onclick="wisFilters()">' + t('reset') + '</button></div>';
+      werkFilterBij();
+    }
+
+    // teller op de knop en de resetknop bijwerken
+    function werkFilterBij() {
+      const n = aantalFilters();
+      const teller = document.getElementById('filter-teller');
+      if (teller) teller.textContent = n ? '(' + n + ')' : '';
+      const reset = document.getElementById('filter-reset');
+      if (reset) reset.hidden = !n;
+      const knop = document.querySelector('.filter-knop');
+      if (knop) knop.classList.toggle('aan', n > 0);
+    }
+
+    function wisselPaneel() {
+      paneelOpen = !paneelOpen;
+      document.getElementById('filter-paneel').hidden = !paneelOpen;
+      document.querySelector('.filter-knop').setAttribute('aria-expanded', paneelOpen);
+    }
+
+    function wisselAllergeen(soort) {
+      const i = vermijd.indexOf(soort);
+      if (i === -1) vermijd.push(soort); else vermijd.splice(i, 1);
+      werkFilterBij(); toonItems();
+    }
+    function wisselVega() { alleenVega = !alleenVega; werkFilterBij(); toonItems(); }
+    function wisFilters() {
+      vermijd = []; alleenVega = false;
+      document.querySelectorAll('#filter-paneel input').forEach(function(v) { v.checked = false; });
+      werkFilterBij(); toonItems();
+    }
+
+    // klik buiten de lijst: lijst sluiten
+    document.addEventListener('click', function(e) {
+      if (paneelOpen && !e.target.closest('#allergeen-legenda')) wisselPaneel();
+    });
 
     let taal = 'id';
     let munt = 'IDR';
@@ -374,9 +445,10 @@
     }
 
     let categorieNu = 'all';
+    let vermijd = [];        // allergenen die de bezoeker niet wil
+    let alleenVega = false;  // alleen vegetarische gerechten
 
     function toonBlaadjes() {
-      document.getElementById('vega-uitleg').innerHTML = VEGA_ICOON + ' = vegetarian';
       document.querySelectorAll('.gerecht-naam').forEach(function(naam) {
         naam.dataset.naam = naam.textContent;
         if (naam.closest('.menu-kaart').dataset.vega) {
@@ -391,7 +463,10 @@
       const aantal = {};
       document.querySelectorAll('.menu-kaart').forEach(function(item) {
         const categorie = item.getAttribute('data-categorie');
-        const past = (categorieNu === 'all' || categorie === categorieNu) &&
+        const allergenen = (item.dataset.allergenen || '').split(',').filter(Boolean);
+        const vrij = !vermijd.some(function(a) { return allergenen.indexOf(a) !== -1; });
+        const vegaOk = !alleenVega || !!item.dataset.vega;
+        const past = (categorieNu === 'all' || categorie === categorieNu) && vrij && vegaOk &&
           item.querySelector('.gerecht-naam').dataset.naam.toLowerCase().includes(zoek);
         item.style.display = past ? 'flex' : 'none';
         if (past) aantal[categorie] = true;
@@ -400,6 +475,7 @@
         kop.style.display = aantal[kop.getAttribute('data-categorie')] ? 'flex' : 'none';
       });
       document.getElementById('kosong').hidden = Object.keys(aantal).length > 0;
+      document.getElementById('filter-noot').hidden = !(vermijd.length || alleenVega);
     }
 
     function contactKaart(href, icoon, titel, sub, extern) {
@@ -492,6 +568,9 @@
       toonStatus('');
     }
 
+    // 1) binnen Google Apps Script: het menu rechtstreeks uit de sheet
+    // 2) op GitHub Pages (API_URL ingevuld): het menu ophalen via het JSON-adres van Apps Script
+    // 3) los geopend zonder API_URL: het ingebouwde menu
     if (typeof google !== 'undefined' && google.script && google.script.run) {
       toonStatus('menu_laden');
       google.script.run
