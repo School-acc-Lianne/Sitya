@@ -46,6 +46,6 @@ Eventueel:
 - Mail versturen voor aanlevering eerste versie / feedback moment van de klant, eerst goedkeuring krijgen
 
 ## Teamleden
-- Lianne Nederstigt, manager & kwaliteit, school-acc-lianne
-- Alisha De Goede, product & marketing, AlishaDG
+- Lianne, manager & kwaliteit, school-acc-lianne
+- Alisha, product & marketing, AlishaDG
 
