@@ -35,7 +35,6 @@ Je kan vervolgens de filters uitzetten, of een andere combinatie maken om te zie
 
 ## Volgende stappen
 - Mail opstellen voor aanlevering / feedback moment van de klant
-- Adres toevoegen aan de site
 - Lastige situatie uitwerken, filteren van de gerechten + de 'niet beschikbaar' wanneer er geen passende optie is gevonden
 - H Backendproef zonder scherm, nadat de database is gedeeld
 - K afronden, door Lianne, kan pas nadat de filteroptie is toegevoegd
