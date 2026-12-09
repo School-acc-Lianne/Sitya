@@ -12,6 +12,9 @@ In het specifiek willen we nu een site maken voor cafe KLOOP Coffee & Eatery, wa
  Eerste tests zijn gedaan en gecheckt
  Nog geen feedback / tests met het cafe 
 
+Link:
+https://script.google.com/macros/s/AKfycbwbe9U9R-HFGGoPPjt5SLo9ayTGaf-jOzu6O8X5HpY4_jTzo056CtaRhhtTEKYPAbQ7/exec
+
 ## Wat we al hebben
 - Kleurenpalet
 - GitHub repository
