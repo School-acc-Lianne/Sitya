@@ -13,9 +13,9 @@ In het specifiek willen we nu een site maken voor cafe KLOOP Coffee & Eatery, wa
  Nog geen feedback / tests met het cafe 
 
 Links:
-- https://script.google.com/macros/s/AKfycbwbe9U9R-HFGGoPPjt5SLo9ayTGaf-jOzu6O8X5HpY4_jTzo056CtaRhhtTEKYPAbQ7/exec
-- https://github.com/School-acc-Lianne/Sitya
 - https://school-acc-lianne.github.io/Sitya/
+- [Eerste versie](https://script.google.com/macros/s/AKfycbwbe9U9R-HFGGoPPjt5SLo9ayTGaf-jOzu6O8X5HpY4_jTzo056CtaRhhtTEKYPAbQ7/exec)
+- https://github.com/School-acc-Lianne/Sitya
 
 Hoofdissues
 - [D) Klantvraag en ontwerp](https://github.com/School-acc-Lianne/Sitya/issues/10)
@@ -35,12 +35,12 @@ Je kan vervolgens de filters uitzetten, of een andere combinatie maken om te zie
 - Eerste versie van de site (+ tests en verbeterpunten)
 - Prijs uitwerken
 - Mail opgesteld voor aanlevering eerste versie / feedback moment van de klant
+- Issues A tm L 
 
 ## Volgende stappen
 - Lastige situatie uitwerken, filteren van de gerechten + de 'niet beschikbaar' wanneer er geen passende optie is gevonden
-- H Backendproef zonder scherm, nadat de database is gedeeld
 - K afronden, door Lianne, kan pas nadat de filteroptie is toegevoegd
-- Github checken en puntjes op de I zetten (README deadlines ook afmaken)
+- Github checken en puntjes op de I zetten
 - L- eindcheck, voor 9-12 16.00 + inleveren
 - MNOP- issues afmaken voor MO
 
