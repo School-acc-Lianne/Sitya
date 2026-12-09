@@ -17,15 +17,15 @@ In het specifiek willen we nu een site maken voor cafe KLOOP Coffee & Eatery, wa
 - GitHub repository
 - Conceptmail voor een klant, nog goedkeuring krijgen voor versturen
 - Eerste versie van de site (+ tests en verbeterpunten)
+- Prijs uitwerken
 
 ## Volgende stappen
 - Mail opstellen voor aanlevering / feedback moment van de klant
-- Prijs bepalen
-- Login optie toevoegen
 - Lastige situatie uitwerken, filteren van de gerechten + de 'niet beschikbaar' wanneer er geen passende optie is gevonden
-- Github checken en puntjes op de I zetten
-- H Backendproef zonder scherm, nadat de database is gemaakt/gedeeld
-- K afronden, door Lianne, kan pas na I
+- H Backendproef zonder scherm, nadat de database is gedeeld
+- K afronden, door Lianne, kan pas nadat de filteroptie is toegevoegd
+- Github checken en puntjes op de I zetten (README deadlines ook afmaken)
+- Login optie toevoegen
 
 ## Teamleden
 - Lianne Nederstigt, manager & kwaliteit, school-acc-lianne
