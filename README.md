@@ -18,10 +18,10 @@ Links:
 - https://school-acc-lianne.github.io/Sitya/
 
 Hoofdissues
-[D) Klantvraag en ontwerp](https://github.com/School-acc-Lianne/Sitya/issues/10)
-E) Bouw en eerste tests
-I) Verbetering en hertests
-M) Uitleg en samenwerking
+- [D) Klantvraag en ontwerp](https://github.com/School-acc-Lianne/Sitya/issues/10)
+- [E) Bouw en eerste tests](https://github.com/School-acc-Lianne/Sitya/issues/11)
+- [I) Verbetering en hertests](https://github.com/School-acc-Lianne/Sitya/issues/12)
+- [M) Uitleg en samenwerking](https://github.com/School-acc-Lianne/Sitya/issues/13)
 
 ### Zo gebruik je het
 Wanneer je de site opent kun je via contact opnemen of naar een van de sociale media pagina's gaan. Ook zie je de openingstijden, wat ervoor zorgt dat de kans op twijfel of het cafe open is, veel minder groot wordt. Ook kun je bovenin kiezen voor het 'menu'
