@@ -33,18 +33,3 @@ In het specifiek willen we nu een site maken voor cafe KLOOP Coffee & Eatery, wa
 - Lianne Nederstigt, manager & kwaliteit, school-acc-lianne
 - Alisha De Goede, product & marketing, AlishaDG
 
-## Deadlines/overzicht bezigheden manager:
-- conceptmail opzet gemaakt
-- issues aangemaakt
-- Deadlines:
-F, Alisha, 5 dec 23.59,
-G, Alisha, 7 dec 23.59
-H, Lianne, 7 dec 23.59
-I, Alisha, 8 dec 23.59
-J, Alisha, 8 dec 23.59
-K, Lianne, 9 dec 12.00
-Eventueel extra verbeteren door Alisha
-L, Lianne, 9 dec 15.00
-Eventueel nog samen laatste puntjes op de i zetten
-Inleveren definitieve versie, 9 dec 16.00
-(Wel goed om hierbij te vermelden is dat we een deel van sommige issues al in de les samen hebben gedaan, er hoeft bij sommige enkel nog wat opgeschreven te worden bijv. bij J is dit het geval)
