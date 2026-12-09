@@ -18,7 +18,7 @@ Links:
 - https://school-acc-lianne.github.io/Sitya/
 
 Hoofdissues
-D) Klantvraag en ontwerp
+[D) Klantvraag en ontwerp](https://github.com/School-acc-Lianne/Sitya/issues/10)
 E) Bouw en eerste tests
 I) Verbetering en hertests
 M) Uitleg en samenwerking
