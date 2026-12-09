@@ -46,7 +46,7 @@ Je kan vervolgens de filters uitzetten, of een andere combinatie maken om te zie
 
 Later:
 - Login optie toevoegen
-  - Mail versturen voor aanlevering eerste versie / feedback moment van de klant, eerst goedkeuring krijgen
+- Mail versturen voor aanlevering eerste versie / feedback moment van de klant, eerst goedkeuring krijgen
 
 ## Teamleden
 - Lianne Nederstigt, manager & kwaliteit, school-acc-lianne
