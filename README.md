@@ -43,6 +43,7 @@ Je kan vervolgens de filters uitzetten, of een andere combinatie maken om te zie
 
 Eventueel:
 - Login optie toevoegen
+- Ander domein
 - Mail versturen voor aanlevering eerste versie / feedback moment van de klant, eerst goedkeuring krijgen
 
 ## Teamleden
