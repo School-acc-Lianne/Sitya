@@ -15,6 +15,7 @@ In het specifiek willen we nu een site maken voor cafe KLOOP Coffee & Eatery, wa
 Links:
 - https://script.google.com/macros/s/AKfycbwbe9U9R-HFGGoPPjt5SLo9ayTGaf-jOzu6O8X5HpY4_jTzo056CtaRhhtTEKYPAbQ7/exec
 - https://github.com/School-acc-Lianne/Sitya
+
 Hoofdissues
 D) Klantvraag en ontwerp
 E) Bouw en eerste tests
@@ -32,16 +33,19 @@ Je kan vervolgens de filters uitzetten, of een andere combinatie maken om te zie
 - Conceptmail voor een klant, nog goedkeuring krijgen voor versturen
 - Eerste versie van de site (+ tests en verbeterpunten)
 - Prijs uitwerken
+- Mail opgesteld voor aanlevering eerste versie / feedback moment van de klant
 
 ## Volgende stappen
-- Mail opstellen voor aanlevering / feedback moment van de klant
 - Lastige situatie uitwerken, filteren van de gerechten + de 'niet beschikbaar' wanneer er geen passende optie is gevonden
 - H Backendproef zonder scherm, nadat de database is gedeeld
 - K afronden, door Lianne, kan pas nadat de filteroptie is toegevoegd
 - Github checken en puntjes op de I zetten (README deadlines ook afmaken)
-- Login optie toevoegen
 - L- eindcheck, voor 9-12 16.00 + inleveren
 - MNOP- issues afmaken voor MO
+
+Later:
+- Login optie toevoegen
+  - Mail versturen voor aanlevering eerste versie / feedback moment van de klant, eerst goedkeuring krijgen
 
 ## Teamleden
 - Lianne Nederstigt, manager & kwaliteit, school-acc-lianne
