@@ -15,6 +15,7 @@ In het specifiek willen we nu een site maken voor cafe KLOOP Coffee & Eatery, wa
 Links:
 - https://script.google.com/macros/s/AKfycbwbe9U9R-HFGGoPPjt5SLo9ayTGaf-jOzu6O8X5HpY4_jTzo056CtaRhhtTEKYPAbQ7/exec
 - https://github.com/School-acc-Lianne/Sitya
+- https://school-acc-lianne.github.io/Sitya/
 
 Hoofdissues
 D) Klantvraag en ontwerp
